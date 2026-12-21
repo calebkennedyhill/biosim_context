@@ -52,6 +52,7 @@ struct Params {
     unsigned genomeComparisonMethod; // 0 = Jaro-Winkler; 1 = Hamming
     bool updateGraphLog;
     unsigned updateGraphLogStride; // > 0
+    bool saveLineageLog;
     unsigned challenge;
     unsigned barrierType; // >= 0
     bool deterministic;

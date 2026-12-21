@@ -101,6 +101,11 @@ who survived the selection criterion, an estimate of the population's genetic
 diversity, average genome length, and number of deaths due to the "kill" gene.
 This file can be fed to tools/graphlog.gp to produce a graphic plot.
 
+* If saveLineageLog is true, the simulator will append one line per individual to
+logs/lineage-log.csv after each generation, recording the individual's genome, its
+parents, and whether it reproduces. The format is described in src/lineageLog.cpp.
+tools/lineage-views.py summarizes the file as JSON for plotting (requires numpy).
+
 * The simulator will display a small number of sample genomes at regular
 intervals to stdout. Parameters in the config file specify the number and interval.
 The genomes are displayed in hex format and also in a mnemonic format that can

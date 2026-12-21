@@ -61,6 +61,7 @@ void ParamManager::setDefaults()
     privParams.genomeComparisonMethod = 1;
     privParams.updateGraphLog = true;
     privParams.updateGraphLogStride = privParams.videoStride;
+    privParams.saveLineageLog = false;
     privParams.deterministic = false;
     privParams.RNGSeed = 12345678;
     privParams.graphLogUpdateCommand = "/usr/bin/gnuplot --persist ./tools/graphlog.gp";
@@ -251,6 +252,9 @@ void ParamManager::ingestParameter(std::string name, std::string val)
         }
         else if (name == "updategraphlogstride" && val == "videoStride") {
             privParams.updateGraphLogStride = privParams.videoStride; break;
+        }
+        else if (name == "savelineagelog" && isBool) {
+            privParams.saveLineageLog = bVal; break;
         }
         else if (name == "deterministic" && isBool) {
             privParams.deterministic = bVal; break;
