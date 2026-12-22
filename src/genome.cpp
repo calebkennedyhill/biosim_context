@@ -8,6 +8,7 @@
 #include <string>
 #include "simulator.h"
 #include "random.h"
+#include "lineageLog.h"
 
 namespace BS {
 
@@ -351,8 +352,9 @@ void applyPointMutations(Genome &genome)
 // This generates a child genome from one or two parent genomes.
 // If the parameter p.sexualReproduction is true, two parents contribute
 // genes to the offspring. The new genome may undergo mutation.
+// How the parents were combined is returned in origin.
 // Must be called in single-thread mode between generations
-Genome generateChildGenome(const std::vector<Genome> &parentGenomes)
+Genome generateChildGenome(const std::vector<Genome> &parentGenomes, ChildOrigin &origin)
 {
     // random parent (or parents if sexual reproduction) with random
     // mutations
@@ -389,16 +391,22 @@ Genome generateChildGenome(const std::vector<Genome> &parentGenomes)
         if (index0 > index1) {
             std::swap(index0, index1);
         }
+        origin.sliceBegin = index0;
+        origin.sliceEnd = index1;
         std::copy(gShorter.begin() + index0, gShorter.begin() + index1, genome.begin() + index0);
     };
 
     if (p.sexualReproduction) {
         if (g1.size() > g2.size()) {
             genome = g1;
+            origin.baseParent = parent1Idx;
+            origin.sliceParent = parent2Idx;
             overlayWithSliceOf(g2);
             assert(!genome.empty());
         } else {
             genome = g2;
+            origin.baseParent = parent2Idx;
+            origin.sliceParent = parent1Idx;
             overlayWithSliceOf(g1);
             assert(!genome.empty());
         }
@@ -413,6 +421,7 @@ Genome generateChildGenome(const std::vector<Genome> &parentGenomes)
         assert(!genome.empty());
     } else {
         genome = g2;
+        origin.baseParent = origin.sliceParent = parent2Idx;
         assert(!genome.empty());
     }
 

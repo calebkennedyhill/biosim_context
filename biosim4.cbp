@@ -63,6 +63,8 @@
 		<Unit filename="src/imageWriter.h" />
 		<Unit filename="src/indiv.cpp" />
 		<Unit filename="src/indiv.h" />
+		<Unit filename="src/lineageLog.cpp" />
+		<Unit filename="src/lineageLog.h" />
 		<Unit filename="src/main.cpp" />
 		<Unit filename="src/params.cpp" />
 		<Unit filename="src/params.h" />

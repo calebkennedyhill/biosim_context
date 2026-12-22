@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cassert>
 #include "simulator.h"
+#include "lineageLog.h"
 
 namespace BS {
 
@@ -24,6 +25,8 @@ void initializeGeneration0()
     // The signal layers have already been allocated, so just reuse them
     signals.zeroFill();
 
+    clearChildOrigins();
+
     // Spawn the population. The peeps container has already been allocated,
     // just clear and reuse it
     for (uint16_t index = 1; index <= p.population; ++index) {
@@ -39,7 +42,7 @@ void initializeGeneration0()
 // locations and genomes derived from the container of parent genomes.
 void initializeNewGeneration(const std::vector<Genome> &parentGenomes, unsigned generation)
 {
-    extern Genome generateChildGenome(const std::vector<Genome> &parentGenomes);
+    extern Genome generateChildGenome(const std::vector<Genome> &parentGenomes, ChildOrigin &origin);
 
     // The grid, signals, and peeps containers have already been allocated, just
     // clear them if needed and reuse the elements
@@ -49,7 +52,9 @@ void initializeNewGeneration(const std::vector<Genome> &parentGenomes, unsigned 
 
     // Spawn the population. This overwrites all the elements of peeps[]
     for (uint16_t index = 1; index <= p.population; ++index) {
-        peeps[index].initialize(index, grid.findEmptyLocation(), generateChildGenome(parentGenomes));
+        ChildOrigin origin;
+        peeps[index].initialize(index, grid.findEmptyLocation(), generateChildGenome(parentGenomes, origin));
+        recordChildOrigin(index, origin);
     }
 }
 
@@ -175,6 +180,7 @@ unsigned spawnNewGeneration(unsigned generation, unsigned murderCount)
 
     std::cout << "Gen " << generation << ", " << parentGenomes.size() << " survivors" << std::endl;
     appendEpochLog(generation, parentGenomes.size(), murderCount);
+    appendLineageLog(generation, parents);
     //displaySignalUse(); // for debugging only
 
     // Now we have a container of zero or more parents' genomes
