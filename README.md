@@ -105,6 +105,7 @@ This file can be fed to tools/graphlog.gp to produce a graphic plot.
 logs/lineage-log.csv after each generation, recording the individual's genome, its
 parents, and whether it reproduces. The format is described in src/lineageLog.cpp.
 tools/lineage-views.py summarizes the file as JSON for plotting (requires numpy).
+tools/compare-ancestry.py compares the ancestry of several winners from one or more runs.
 
 * The simulator will display a small number of sample genomes at regular
 intervals to stdout. Parameters in the config file specify the number and interval.
